@@ -133,19 +133,15 @@ Time for the big part. There are a few possible paths that you might encounter. 
 
 If the Bluetooth hardware you are using wasn't meant to be used with the Toshiba Bluetooth stack, the Toshiba Bluetooth stack will say it's the Evaluation version and you will have 30 days remaining. Apparently this 30 evaluation period was meant for developers to make sure their hardware works with the Toshiba Bluetooth stack and there isn't an actual paid version you can buy. Follow these steps to bypass the evaluation period.
 
-    1. Download TosBtChk.zip from the Downloads/Extras page
-    Navigate to C:\Program Files (x86)\Toshiba\Bluetooth Toshiba Stack\
-    Extract TosBtChk.dll from the archive into this folder and overwrite the existing file
-    If you get a prompt saying that the file is in use, right click the Bluetooth tray icon and choose Exit
-    Start the Toshiba Bluetooth stack again either by restarting or by opening any item with the Bluetooth icon under Toshiba in the program files list in the start menu
-    The limitation should now be lifted!
+1. Download the [32-bit Toshiba DLL](https://github.com/Aida-Enna/WiitarThing/raw/master/ToshibaDLL/x86/TosBtChk.dll) or the [64-bit Toshiba DLL](https://github.com/Aida-Enna/WiitarThing/raw/master/ToshibaDLL/x64/TosBtChk.dll), depending on your OS
+2. Navigate to `C:\Program Files (x86)\Toshiba\Bluetooth Toshiba Stack\`
+3. Copy the `TosBtChk.dll` you downloaded in Step 1 into this folder and overwrite the existing file
+4. If you get a prompt saying that the file is in use, right click the Bluetooth tray icon and choose Exit
+5. Start the Toshiba Bluetooth stack again either by restarting or by opening any item with the Bluetooth icon under Toshiba in the program files list in the start menu
+6. The limitation should now be lifted!
+### - OR - if you prefer to edit your registry:
 
-    - OR - if you prefer to edit your registry:
-
-    Open the registry editor (search regedit on the start menu and press enter)
-    Navigate to the following location: HKEY_CURRENT_USER\SOFTWARE\Toshiba\BluetoothStack\v1.0\Mng
-    Add a new DWORD value named TestVersion
-    Double click the key and set the value to 1
-
-
-Special thanks to Holedigger999 and NeatNit for their help in forming this tutorial.
+1. Open the registry editor (search regedit on the start menu and press enter)
+2. Navigate to the following location: `HKEY_CURRENT_USER\SOFTWARE\Toshiba\BluetoothStack\v1.0\Mng`
+3. Add a new DWORD value named `TestVersion`
+4. Double click the key and set the value to `1`
