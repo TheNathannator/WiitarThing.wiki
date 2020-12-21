@@ -59,80 +59,81 @@ This step is mainly for built-in Bluetooth hardware. If you have trouble with Wi
 6. Now uninstall your device in the device manager, you may need to check the box `Delete the driver software for this device` if it re-installs again.
 
 
-
-Downloading the Toshiba Bluetooth Stack
+## Downloading the Toshiba Bluetooth Stack
 
 At the time of this writing, the current version of the Toshiba Bluetooth stack is 9.10.34T from 2015-07-28. Follow these steps to download the latest version:
 
-    Visit https://extranet.toshiba-tro.de/en-us/supportquality/bluetoothinfopage/news/downloadtoshiba.aspx
-    Accept the License Agreement
-    Look under PC Bluetooth Stack at the top of the page.
-    Download the x32 or x64 version depending on your OS
+1. Visit https://extranet.toshiba-tro.de/en-us/supportquality/bluetoothinfopage/news/downloadtoshiba.aspx
+2. Accept the License Agreement
+3. Look under `PC Bluetooth Stack` at the top of the page.
+4. Download the x32 or x64 version depending on your OS
 
- [Note] if the above doesn't work there are newer versions here http://drivers.softpedia.com/get/BLUETOOTH/Toshiba/
+[Note] if the above doesn't work there are newer versions here: http://drivers.softpedia.com/get/BLUETOOTH/Toshiba/
 
-Installing the Toshiba Bluetooth Stack
+## Installing the Toshiba Bluetooth Stack
 
 Time for the big part. There are a few possible paths that you might encounter. Just follow the steps listed here based on what happens during installation as noted in the applicable steps. Sometimes the device driver signature enforcement needs to be disabled to install the drivers so it is a good idea to do so before continuing, or you can run through these steps and check for success now and then try again if it fails.
 
-    Run the executable downloaded in the previous steps.
-    Click on Options and select an easy file path (like the desktop)
-    Click on Next and then click on Start
-    After extraction, open the destination folder and run Setup.exe
-    Walk-through the setup and start Installing
-    A few different things might occur, choose then next step based on a, b, or c.
-       a)  A prompt for plugging in your device is displayed
-       b)  The Installer succeeds but there is no new BT tray icon
-       c)  Installer may simply succeed and you will see a new BT tray icon
-    Follow the steps according to your scenario:
+1. Run the executable downloaded in the previous steps.
+2. Click on `Options` and select an easy file path (like the desktop)
+3. Click on `Next` and then click on `Start`
+4. After extraction, open the destination folder and run `Setup.exe`
+5. Walk-through the setup and start Installing
+6. A few different things might occur, choose then next step based on a, b, or c.
+
+   a)  A prompt for plugging in your device is displayed
+
+   b)  The Installer succeeds but there is no new BT tray icon
+
+   c)  Installer may simply succeed and you will see a new BT tray icon
+
+7. Follow the steps according to your scenario:
 
          - a -  
 
-        Navigate to C:\Program Files (x86)\Toshiba\Bluetooth Toshiba Stack\Drivers\tosrfusb
-        Copy tosrfusb.inf (~36KB) to your desktop
-        Open the file in Notepad or any other text editor
-        Scroll down until you see the [Standard] tag
-        Add your DeviceId that you retrieved from the device manager to this list. You can simply paste yours over the first entry or copy the last line in the list and increment the number after DeviceDesc and then use your Id.
-        Scroll down until you see the [Standard.NTamd64] tag
-        Add your DeviceId in the same manner as you did previously.
-        Scroll down until you see the [Strings] tag
-        Change or Add the name of your device (whatever you want) depending if you changed or added a DeviceId
-        Save the file and close it
-        Copy it back into the Drivers\tosrfusb\ folder and overwrite the existing file.
-        Plug in your Bluetooth dongle
-        A Red window should appear and another plug in device prompt may appear
-        (Device Driver Signature Enforcement would have needed to be disabled)
-        First, click Install this driver software anyway
-        The plug in device prompt should close eventually, if not you can click OK just wait some time first
-        The installer should finish and after it does restart your computer
-        You should now have a Toshiba Bluetooth Icon on your system tray!
+        1. Navigate to C:\Program Files (x86)\Toshiba\Bluetooth Toshiba Stack\Drivers\tosrfusb
+        2. Copy tosrfusb.inf (~36KB) to your desktop
+        3. Open the file in Notepad or any other text editor
+        4. Scroll down until you see the [Standard] tag
+        5. Add your DeviceId that you retrieved from the device manager to this list. You can simply paste yours over the first entry or copy the last line in the list and increment the number after DeviceDesc and then use your Id.
+        6. Scroll down until you see the [Standard.NTamd64] tag
+        7. Add your DeviceId in the same manner as you did previously.
+        8. Scroll down until you see the [Strings] tag
+        9. Change or Add the name of your device (whatever you want) depending if you changed or added a DeviceId
+        10. Save the file and close it
+        11. Copy it back into the Drivers\tosrfusb\ folder and overwrite the existing file.
+        12. Plug in your Bluetooth dongle
+        13. A Red window should appear and another plug in device prompt may appear
+            (Device Driver Signature Enforcement would have needed to be disabled)
+        14. First, click Install this driver software anyway
+        15. The plug in device prompt should close eventually, if not you can click OK just wait some time first
+        16. The installer should finish and after it does restart your computer
+        17. You should now have a Toshiba Bluetooth Icon on your system tray!
 
          - b -
 
-        When prompted to restart, don't just yet
-        Open the Device Manager
-        Right click on your uninstalled device and choose Update Driver Software
-        Choose Browse my computer for driver software
-        Choose Let me pick from a list of device drivers on my computer
-        Select the Bluetooth icon lighter in color that is from the Toshiba Stack (should be the second one) and click Next
-        Select a model from the list (shouldn't matter) and click Next
-        Note: You could follow the steps 1 - 11 in option (a) if you want your device name to appear, but it does require disabling device driver signature enforcement.
-        When the warning pops up, click Yes
-        The driver should have been updated successfully
-        Restart your computer
-        After Windows loads you should see a Bluetooth icon from the Toshiba stack in red. Double click it to enable Bluetooth and it should finish installing and then turn white and you will be good to go!
+        1. When prompted to restart, don't just yet
+        2. Open the Device Manager
+        3. Right click on your uninstalled device and choose Update Driver Software
+        4. Choose Browse my computer for driver software
+        5. Choose Let me pick from a list of device drivers on my computer
+        6. Select the Bluetooth icon lighter in color that is from the Toshiba Stack (should be the second one) and click Next
+        7. Select a model from the list (shouldn't matter) and click Next
+           Note: You could follow the steps 1 - 11 in option (a) if you want your device name to appear, but it does require disabling device driver signature enforcement.
+        8. When the warning pops up, click Yes
+        9. The driver should have been updated successfully
+        10. Restart your computer
+        11. After Windows loads you should see a Bluetooth icon from the Toshiba stack in red. Double click it to enable Bluetooth and it should finish installing and then turn white and you will be good to go!
 
          - c -
 
-        Restart your computer and you should be all set!
+        1. Restart your computer and you should be all set!
 
-  
-
-Removing the 30 Day Evaluation Period
+## Removing the 30 Day Evaluation Period
 
 If the Bluetooth hardware you are using wasn't meant to be used with the Toshiba Bluetooth stack, the Toshiba Bluetooth stack will say it's the Evaluation version and you will have 30 days remaining. Apparently this 30 evaluation period was meant for developers to make sure their hardware works with the Toshiba Bluetooth stack and there isn't an actual paid version you can buy. Follow these steps to bypass the evaluation period.
 
-    Download TosBtChk.zip from the Downloads/Extras page
+    1. Download TosBtChk.zip from the Downloads/Extras page
     Navigate to C:\Program Files (x86)\Toshiba\Bluetooth Toshiba Stack\
     Extract TosBtChk.dll from the archive into this folder and overwrite the existing file
     If you get a prompt saying that the file is in use, right click the Bluetooth tray icon and choose Exit
