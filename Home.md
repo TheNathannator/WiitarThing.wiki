@@ -1,1 +1,5 @@
-If you're looking for the Toshiba Stack Installation guide, it's [available here](https://github.com/Aida-Enna/WiitarThing/wiki/Toshiba-Stack-Installation).
+These wiki pages are used for extraneous information and guides that don't make sense to put in the main readme.
+
+Table of Contents:
+
+- [Toshiba Stack Installation Guide](https://github.com/TheNathannator/WiitarThing/wiki/Toshiba-Stack-Installation)
